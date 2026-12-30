@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ski team rosters</title>
+<meta name="description" content="Practice sign-ups and race rosters for the Dartmouth Club Ski Team.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1714);--card:light-dark(#fff,#12231e);--ink:light-dark(#12312b,#eaf3ee);--soft:light-dark(#f2f6f3,#182d27);--line:light-dark(#dde6e1,#28423a);--mute:light-dark(#56695f,#a3b8ae);--go:light-dark(#00693e,#c4dd88);--on:light-dark(#fff,#12312b);--tint:light-dark(#e6f1eb,#24402f);--deep:#12312b;--lime:#c4dd88;--ease:cubic-bezier(.22,1,.36,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.25;font-weight:600}h2{font-size:20px}h3{font-size:16px;margin:16px 0 4px}
+small{font-size:14px;color:var(--mute);font-weight:400}a{color:inherit}
+.w{max-width:960px;margin:auto;padding-inline:20px}
+/* controls */
+button,select,input,textarea{font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);max-width:100%}
+button,select,input{min-height:44px;padding:0 12px}
+textarea{padding:12px;resize:vertical;width:100%}
+button,.btn{cursor:pointer;font-weight:500;font-size:14px;transition:background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease)}
+button:hover,.btn:hover{border-color:var(--go)}
+button.go{background:var(--go);border-color:var(--go);color:var(--on);padding:0 16px}
+button.q{border-color:transparent;background:none;color:var(--go);padding:0 8px}
+button:disabled{opacity:.5;cursor:default}
+input[type=checkbox]{min-height:0;width:24px;height:24px;accent-color:var(--go);flex:none;margin:0}
+:focus-visible{outline:3px solid light-dark(#6aa585,#c4dd88);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+label.f{display:grid;gap:4px;font-size:14px;font-weight:500}
+.hid{position:absolute;width:1px;height:1px;min-height:0;opacity:0;padding:0;border:0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px}
+.hid:focus-visible+.btn{outline:3px solid var(--go);outline-offset:2px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;border:1px solid var(--line);border-radius:12px;padding:4px;background:var(--card)}
+.seg button{border:0;background:none;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--go);color:var(--on)}
+/* page frame */
+.top{background:var(--soft);font-size:14px;padding-block:8px}
+.top .w{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.top label{display:flex;gap:8px;align-items:center}.top [hidden]{display:none}
+header{background:var(--deep);color:#fff;position:sticky;top:0;z-index:5}
+header .w{display:flex;align-items:center;gap:8px 24px;min-height:64px}
+.brand{font-weight:600;font-size:16px;white-space:nowrap}.brand img{height:40px;vertical-align:middle;margin-right:12px}
+nav{display:flex;gap:4px;flex:1}
+nav button{background:none;border:0;color:#c9d8d0;border-radius:0;box-shadow:inset 0 -3px transparent;min-height:64px;flex:none}
+nav button:hover{color:#fff}nav button[aria-current=page]{color:#fff;box-shadow:inset 0 -3px var(--lime)}
+nav i{font-style:normal;background:var(--lime);color:var(--deep);border-radius:6px;font-size:13px;padding:0 6px;margin-left:6px;font-variant-numeric:tabular-nums}
+.soc{display:flex}.soc a{width:44px;height:44px;display:grid;place-items:center;color:#c9d8d0}.soc a:hover{color:var(--lime)}
+svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.soc svg{width:20px}
+.hero{background:var(--deep);color:#fff;padding-block:16px 24px}.hero h1{font-size:28px}.hero p{color:#c9d8d0;margin-top:4px;max-width:60ch}
+main{padding-block:24px 64px;display:grid;gap:16px}
+footer{background:var(--deep);color:#c9d8d0;padding-block:32px;font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px 40px}footer strong{color:#fff;font-size:16px;font-weight:600}footer p{margin-top:4px}
+footer a{display:inline-flex;min-height:44px;align-items:center;margin-right:24px}footer a:hover{color:var(--lime)}
+#toast{position:fixed;z-index:9;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:4px 8px 4px 20px;display:flex;gap:8px;align-items:center;width:max-content;max-width:calc(100vw - 32px);min-height:52px}
+#toast[hidden],#undo[hidden]{display:none}#toast button{background:none;border:0;color:inherit;text-decoration:underline}
+/* cards */
+.card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:20px}
+.card>h2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin-bottom:12px}
+.pr{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:8px 16px;align-items:center}.pr.wide2{grid-template-columns:64px minmax(0,1fr)}
+.pr h2{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-bottom:4px}
+.date{background:var(--tint);color:var(--go);border-radius:8px;text-align:center;padding:8px 0;font-size:14px;line-height:20px}.date b{display:block;font-size:24px;line-height:28px;font-weight:600;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;background:var(--tint);color:var(--go);font-size:13px;line-height:20px;font-weight:500;border-radius:6px;padding:0 8px;white-space:nowrap}
+span>.tag,b>.tag{margin-left:8px}
+.tag.wait{background:light-dark(#fff3cf,#4a3d12);color:light-dark(#6b4e00,#ffdf8a)}.tag.no{background:var(--soft);color:var(--mute)}
+.ask{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:16px}.ask>small{flex-basis:100%}
+details>summary{cursor:pointer;color:var(--go);font-weight:500;font-size:14px;min-height:44px;display:inline-flex;align-items:center;gap:8px;list-style:none}
+summary::-webkit-details-marker{display:none}summary svg{width:16px;flex:none;transition:transform .16s var(--ease)}details[open]>summary svg{transform:rotate(90deg)}
+.card>details{border-top:1px solid var(--line);margin:20px -20px -20px;padding:4px 20px}.card>details[open]{padding-bottom:20px}
+.panel{background:var(--soft);border-radius:16px;padding:4px 20px}.panel[open]{padding-bottom:20px}
+.help{font-size:14px;color:var(--mute);margin-bottom:12px;max-width:68ch}
+.wk{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px}.chips button{flex:none;text-align:left;border-radius:12px;padding:8px 16px}.chips small{display:block}
+.chips [aria-pressed=true]{border-color:var(--go);background:var(--tint)}
+.send{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:var(--tint);border-color:transparent}.send>div{flex:1 1 260px}.send b{display:block;font-weight:600}
+.bar2{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;align-items:start}
+.note{display:grid;gap:4px}.note b{font-weight:600}
+/* vehicles: one mark per seat, the driver's seat first */
+.car{border-top:1px solid var(--line);padding:16px 0;display:grid;gap:8px}.car:last-child{padding-bottom:0}
+.carf{display:grid;grid-template-columns:minmax(0,1.2fr) 136px 80px minmax(0,1.4fr) auto;gap:8px;align-items:end}
+.seats{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.marks{display:inline-flex;flex-wrap:wrap;gap:4px}.marks i{width:12px;height:16px;border-radius:4px 4px 2px 2px;border:1px solid var(--mute)}
+.marks .on{background:var(--go);border-color:var(--go)}.marks .drv{background:var(--ink);border-color:var(--ink)}
+.van{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin-top:16px}.van h3{margin:0}
+/* request lists */
+.rk{list-style:none;margin:0;padding:0}.rk+.rk,.ask+.rk{margin-top:20px}
+.rk li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line);min-height:64px}
+.rk li>b{color:var(--mute);font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}.rk span{font-weight:500}.rk small{display:block}
+.rk .cut{display:block;min-height:0;border:0;background:var(--soft);margin-inline:-20px;padding:8px 20px;font-size:14px;font-weight:500;color:var(--mute)}
+.act{display:flex;gap:8px}.act select{max-width:176px;font-size:14px}
+.att label{display:flex;gap:12px;align-items:center;min-height:52px;border-bottom:1px solid var(--line);cursor:pointer}
+/* people */
+.mates{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:4px 16px}
+.mates li{display:flex;gap:12px;align-items:center;padding:8px 0;font-weight:500}.mates small{display:block}
+.face{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--tint);color:var(--go);display:grid;place-items:center;font-weight:500;font-size:14px;flex:none}.face.xl{width:96px;height:96px;font-size:28px}
+.who{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}.who>div:nth-of-type(1){flex:1 1 200px}.who small{overflow-wrap:anywhere}
+.pts{background:var(--tint);border-radius:8px;padding:12px 16px}.pts b{font-size:28px;font-weight:600;color:var(--go);line-height:1.2;margin-right:8px;font-variant-numeric:tabular-nums}.pts small{display:block}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}.wide{grid-column:1/-1}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 8px 12px 0;border-top:1px solid var(--line)}th{font-size:14px;font-weight:500;color:var(--mute);border:0}
+td.n,th.n{text-align:right;padding-right:0;font-variant-numeric:tabular-nums}td strong{color:var(--go);font-weight:600}
+.pbtn{display:flex;gap:12px;align-items:center;border:0;background:none;padding:0;text-align:left;font-size:16px}.pbtn small{display:block}.pbtn:hover span{color:var(--go)}
+.info td{border:0;padding-top:0}.info .row{margin-top:12px}
+dl{margin:0;background:var(--soft);border-radius:8px;padding:16px;display:grid;gap:12px}dt{font-size:14px;color:var(--mute)}dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
+.found{list-style:none;margin:12px 0;padding:0;max-height:320px;overflow:auto}.found li{padding:8px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.found small{display:block}
+@media(max-width:760px){.carf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.carf>:first-child,.carf .dr{grid-column:1/-1}}
+@media(max-width:700px){header .w{flex-wrap:wrap;gap:0;padding-top:8px;justify-content:space-between}.soc{margin-right:-12px}nav{order:3;flex:1 0 100%;justify-content:space-between;gap:0}nav button{min-height:44px;padding:0 4px}nav i{margin-left:4px;padding:0 4px}}
+@media(max-width:560px){.pr{grid-template-columns:64px minmax(0,1fr)}.pr>button{grid-column:1/-1;margin-top:8px}.rk li:has(.act){grid-template-columns:24px minmax(0,1fr)}.act{grid-column:2}td .face{display:none}.wk h2{font-size:16px;white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="top"><div class="w"><div class="seg" role="group" aria-label="Which side to preview"><button id="side-s" data-side="s">Skier side</button><button id="side-c" data-side="c">Captain side</button></div><label for="me" id="mel">as <select id="me"></select></label><span>Demo with made-up skiers. Saves in this browser only.</span><button class="q" id="reset">Reset</button></div></div>
+<header><div class="w"><div class="brand"><!-- team logo goes here -->Dartmouth Club Ski</div><nav id="nav" aria-label="Sections"></nav><div class="soc"><a href="https://www.instagram.com/dartmouthclubskiteam/" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a><a href="https://www.linkedin.com/groups/8877879/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7.5v.1M12 17v-6M12 13.5c0-3.3 4.5-3.3 4.5 0V17"/></svg></a><a href="mailto:dartmouth.club.ski.team@dartmouth.edu" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 6 8-6"/></svg></a></div></div></header>
+<div class="hero"><div class="w"><h1 id="h"></h1><p id="sub"></p></div></div>
+<main class="w" id="main"></main>
+<footer><div class="w"><div><strong>Dartmouth Club Ski Team</strong><p>dartmouth.club.ski.team@dartmouth.edu</p><p>6016 McNutt Hall, Hanover, NH 03755</p></div><div><a href="https://www.instagram.com/dartmouthclubskiteam/">Instagram</a><a href="https://www.linkedin.com/groups/8877879/">LinkedIn</a><a href="mailto:dartmouth.club.ski.team@dartmouth.edu">Email</a><a href="https://outdoors.dartmouth.edu/dartmouth-outing-club/about-doc">About the DOC</a></div></div></footer>
+<div id="toast" role="status" hidden><span></span><button id="undo">Undo</button></div>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const at=s=>{const[y,m,d]=s.split('-');return new Date(y,m-1,d)},today=()=>ymd(new Date());
+const day=s=>at(s).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}),short=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const TIME={early:[12,45],late:[13,30]},DAY=864e5,leaves=(x,b)=>{const d=at(x.date);d.setHours(...(TIME[b]||[0,0]));return+d};
+const full=t=>new Date(t).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}),points=n=>n===.5?'half a point':n===1?'1 point':n+' points';
+const when=t=>new Date(t).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'});
+const BUS={early:'Early ride, 12:45',late:'Late ride, 1:30'},T2={early:'early',late:'late'},KEY='ski-rosters-v4',id=()=>Math.random().toString(36).slice(2,9);
+function seed(){
+ const men='Ben Hartley,Cam Ortiz,Eli Novak,Gus Lindqvist,Ike Brandt,Kai Rowe,Milo Grant,Owen Tate,Theo Vance,Jonas Pell,Reid Calder,Silas Moore,Wes Harlan,Finn Abbott,Leo Santos,Max Ferrow,Noel Kim,Otis Lane,Paul Remy,Sam Dorsey,Toby Wren,Will Ashby,Yuri Petrov,Zane Cobb,Asher Holt'.split(',');
+ const women='Avery Cole,Dana Whit,Fiona Marsh,Hana Sato,June Park,Lena Fischer,Nora Quinn,Pia Rossi,Quinn Adair,Rosa Vega,Tess Lowell,Uma Patel,Vera Stone,Willa Hayes,Zoe Lambert,Bea Norris,Clara Voss,Edie Marlow,Greta Holm,Iris Chen,Jade Osei,Kira Dunn,Maeve Doyle,Opal Reyes,Sage Whitlock'.split(',');
+ const mail=n=>n.toLowerCase().replace(/ /g,'.')+'@example.com';
+ const people=men.flatMap((m,i)=>[[m,'Men'],[women[i],'Women']]).map(([name,sq],i)=>({id:'p'+i,name,sq,email:mail(name),year:String(2027+i*7%4),role:[1,6,9].includes(i)?'captain':'skier'}));
+ const alumni=[['Marcus Bell','Men','2024'],['Ingrid Solberg','Women','2023'],['Priya Nair','Women','2025']].map(([name,sq,year],i)=>({id:'a'+i,name,sq,year,email:mail(name),role:'skier',alum:true}));
+ let r=11;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;for(let i=0;i<5;i++)rnd();
+ const shuf=n=>people.map((p,i)=>[rnd()+i*.02,p.id]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1]);
+ const days=(n,dir,ok)=>{const o=[],d=new Date();while(o.length<n){d.setDate(d.getDate()+dir);if(ok.includes(d.getDay()))o.push(ymd(d))}return o};
+ const b0=new Date();b0.setDate(b0.getDate()-2);b0.setHours(11,0,0,0);const base=+b0,req=(n,st,bus=true)=>{let t=base;return shuf(n).map((p,i)=>({p,t:t+=rnd()*54e5,st:st(i),...(bus?{bus:rnd()<.5?'early':'late'}:{})}))};
+ const past=days(6,-1,[2,4]).reverse().map((date,i)=>{const q=req(30+i%3,j=>j<26?'ok':'no'),out=people.find(p=>p.id!=='p4'&&!q.some(a=>a.p===p.id));return{id:'x'+date,date,place:'Dartmouth Skiway',cars:[['Van 1','early'],['Van 2','late']].map(([name,trip],j)=>({id:'w'+i+j,name,trip,seats:18,driver:null})),reqs:q,drops:i===3?[{p:out.id,t:+at(date),late:true}]:[],present:q.filter(a=>a.st==='ok'&&rnd()>.14).map(a=>a.p),taken:i<5}});
+ const next=days(9,1,[2,3,4,5]).map((date,i)=>{const q=req([34,30,24,17,12,8,5,3,2][i],j=>i===0&&j<9?'ok':'wait').filter(a=>a.p!=='p4');if(i<2)q.splice(i?6:3,0,{p:'p4',t:q[i?5:2].t+6e4,st:i?'wait':'ok',bus:'early'});return{id:'x'+date,date,place:'Dartmouth Skiway',cars:[['Van 1','early',12],['Subaru','early',5],['Van 2','late',12]].map(([name,trip,seats],j)=>({id:'v'+i+j,name,trip,seats,driver:null})),reqs:q,drops:[],present:[],taken:false}});
+ const races=days(3,1,[6]).map((date,i)=>({id:'r'+i,name:'Weekend race '+(i+1),date,men:20,women:20,drops:[],reqs:req([47,22,9][i],()=>'wait',false).filter(a=>i===0||a.p!=='p4')}));
+ const x=next[0];for(const y of[...past,...next])reseat(y);x.cars[0].driver=x.reqs.find(q=>q.car===x.cars[0].id&&q.p!=='p4')?.p||null;for(const y of[...past,...next,...races])for(const q of y.reqs)q.told=snap(y,q);
+ return{people:[...people,...alumni],practices:[...past,...next],races,me:'p4',side:'s',tab:'practices',sort:'first',win:'6',pen:1,wait:.5,wk:null,cp:null,cr:null,att:null,d:{},o:{},notes:[{id:'n0',p:'p4',ok:true,text:"You're in for practice",sub:`${day(x.date)}, ${x.place}. You're in Van 1. ${BUS.early}.`,t:Date.now()-36e5,read:false}]}
+}
+const inCar=(x,c)=>x.reqs.filter(q=>q.st==='ok'&&q.car===c.id).length,carOf=(x,q)=>x.cars?.find(c=>c.id===q.car);
+const seats=(x,b)=>x.cars.reduce((a,c)=>a+(!b||c.trip===b?c.seats:0),0),free=(x,b)=>x.cars.reduce((a,c)=>a+(c.trip===b?Math.max(0,c.seats-inCar(x,c)):0),0),freeCar=(x,b)=>x.cars.find(c=>c.trip===b&&inCar(x,c)<c.seats);
+const drives=(x,q)=>!!q&&carOf(x,q)?.driver===q.p,release=(x,p)=>x.cars?.forEach(c=>{if(c.driver===p)c.driver=null});
+// after a vehicle changes, keep everyone who still fits (drivers first) and look for a new seat for the rest
+function reseat(x){const n={},out=[];for(const q of x.reqs.filter(q=>q.st==='ok').sort((a,b)=>drives(x,b)-drives(x,a))){const c=carOf(x,q);if(c&&(n[c.id]||0)<c.seats)n[c.id]=(n[c.id]||0)+1;else{q.car=null;out.push([q,c?c.trip:q.bus])}}for(const[q,b]of out)q.car=freeCar(x,b)?.id||null;return out.filter(([q])=>!q.car).length}
+// a driver takes one of the seats, whether or not they had asked to come
+function drive(x,c,p){
+ const old=x.reqs.find(q=>q.p===c.driver);c.driver=null;if(old&&old.p!==p&&old.told.st==='new')x.reqs=x.reqs.filter(q=>q!==old);
+ if(!p)return;release(x,p);let q=x.reqs.find(q=>q.p===p);if(!q)x.reqs.push(q={p,t:Date.now(),bus:c.trip,added:true,told:{st:'new'}});q.st='ok';q.car=c.id;c.driver=p
+}
+// q.st and q.car are the captains' private decision. q.told is a copy of what the skier was last sent, and the only part the skier side reads
+const snap=(x,q)=>{const c=q.st==='ok'&&carOf(x,q);return c?{st:'ok',car:c.id,name:c.name,trip:c.trip,drv:c.driver===q.p}:{st:q.st}},news=(x,q)=>JSON.stringify(snap(x,q))!==JSON.stringify(q.told);
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch{}S=S||seed();let prev=null,timer;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const who=i=>S.people.find(p=>p.id===i),byDate=a=>[...a].sort((x,y)=>x.date.localeCompare(y.date)),item=k=>[...S.practices,...S.races].find(x=>x.id===k);
+const isRace=x=>'men' in x,title=x=>isRace(x)?x.name:x.place,mine=x=>x.reqs.find(q=>q.p===S.me&&q.told.st!=='new'),asked=x=>x.reqs.filter(q=>q.told.st!=='new'),active=()=>S.people.filter(p=>!p.alum),byName=a=>[...a].sort((x,y)=>x.name.localeCompare(y.name)),cnt=(x,st)=>x.reqs.filter(q=>q.st===st).length;
+const next=a=>byDate(a).filter(x=>x.date>=today());
+function act(msg,fn){prev=JSON.stringify(S);fn();save();draw();if(msg)say(msg,true)}
+function say(m,u){const t=$('toast');t.firstElementChild.textContent=m;$('undo').hidden=!u;t.hidden=false;clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,6000)}
+function stats(p,before){
+ let a=byDate(S.practices).filter(x=>x.taken&&(!before||x.date<before));if(S.win!=='all')a=a.slice(-S.win);
+ let went=0,no=0,wl=0,late=0;for(const x of a){const q=x.reqs.find(q=>q.p===p);if(x.present.includes(p))went++;else if(x.drops.some(d=>d.p===p&&d.late))late++;else if(q)q.st==='ok'?no++:wl++}
+ return{went,no,late,of:a.length,pts:went+wl*S.wait-(no+late)*S.pen}
+}
+const groups=x=>isRace(x)?['Women','Men'].map(l=>({l,cap:x[l.toLowerCase()],qs:x.reqs.filter(q=>who(q.p)?.sq===l)})):[{l:'Requests',cap:seats(x),qs:x.reqs.filter(q=>who(q.p))}];
+const rank=(x,qs)=>qs.map(q=>({q,...stats(q.p,x.date)})).sort((a,b)=>(S.sort==='score'?b.pts-a.pts:0)||a.q.t-b.q.t);
+function decide(x,q,st){if(st!=='ok')release(x,q.p);const c=st==='ok'&&!isRace(x)?freeCar(x,q.bus):null;q.st=st;q.car=c?c.id:null}
+const saw=q=>q.told.st,changed=x=>x.reqs.filter(q=>who(q.p)&&news(x,q)),noSeat=(x,q)=>!isRace(x)&&q.st==='ok'&&!q.car,ready=x=>changed(x).filter(q=>!noSeat(x,q));
+// the ride a skier sees, and whether dropping it now is inside the 24 hours before it leaves
+const shown=q=>q&&(q.told.trip||q.bus),spot=q=>saw(q)==='ok'?q.told.trip:q.had,isLate=(x,q)=>!isRace(x)&&!!spot(q)&&leaves(x,spot(q))-Date.now()<=DAY;
+const dropNote=(x,q)=>!spot(q)||isRace(x)||!S.pen?'':`<small>${isLate(x,q)?`It leaves in less than 24 hours, so dropping now costs ${points(S.pen)}.`:`You can drop without losing points until ${full(leaves(x,spot(q))-DAY)}.`}</small>`;
+function tell(x,q){
+ const race=isRace(x),s=snap(x,q),was=saw(q),text=s.st==='ok'?(s.drv&&!q.told.drv?`You're driving ${s.name}`:was==='ok'?'Your ride changed':race?"You're racing in "+x.name:"You're in for practice"):s.st==='no'?(race?"You didn't get a spot in "+x.name:"You didn't get a practice spot this time"):'Your spot is back under review';
+ S.notes.unshift({id:id(),p:q.p,ok:s.st==='ok',text,sub:day(x.date)+(race?'.':`, ${x.place}.`+(s.name?` ${s.drv?'':`You're in ${s.name}. `}${BUS[s.trip]}.`:'')),t:Date.now(),read:false});q.told=s;delete q.had
+}
+const field=(i,l,t,v,x='')=>`<label class="f" for="${i}">${l}<input id="${i}" type="${t}" value="${esc(S.d[i]??v)}" ${x}></label>`;
+const opts=(a,v)=>a.map(([k,l])=>`<option value="${esc(k)}" ${String(k)===String(v)?'selected':''}>${esc(l)}</option>`).join('');
+const B=(a,k,l,c='',x='')=>`<button id="b-${a}-${k}" data-a="${a}" data-k="${k}" class="${c}" ${x}>${l}</button>`;
+const seg=(l,a)=>`<div class="seg" role="group" aria-label="${l}">${a.map(([act,k,t,on])=>B(act,k,t,'',`aria-pressed="${!!on}"`)).join('')}</div>`;
+const D=(k,l,b,c='')=>`<details data-o="${k}" class="${c}" ${S.o[k]?'open':''}><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>${l}</summary>${b}</details>`;
+const dateBox=x=>{const[wd,md]=day(x.date).split(', '),[m,d]=md.split(' ');return`<div class="date">${m}<b>${d}</b>${wd}</div>`};
+const TAG={ok:"You're in",wait:'Waiting for a captain',no:'Not this time'},stTag=q=>q?`<span class="tag ${saw(q)}">${TAG[saw(q)]}</span>`:'';
+const monday=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7+n*7);return d};
+const inWeek=n=>{const a=ymd(monday(n)),b=ymd(monday(n+1));return next(S.practices).filter(x=>x.date>=a&&x.date<b)};
+function week(){if(S.wk==null){S.wk=0;while(S.wk<8&&!inWeek(S.wk).length)S.wk++}return S.wk}
+const weekBar=()=>{const n=week(),e=monday(n);e.setDate(e.getDate()+6);return`<div class="wk">${B('wk',-1,'Previous','',n<1?'disabled style="visibility:hidden"':'')}<h2>${short(monday(n))} to ${short(e)}</h2>${B('wk',1,'Next','',n>7?'disabled':'')}</div>`};
+const chips=(a,cur,ac)=>`<div class="chips">${a.map(x=>B(ac,x.id,`${isRace(x)?esc(x.name)+', ':''}${day(x.date)}<small>${cnt(x,'wait')} waiting, ${cnt(x,'ok')} approved${changed(x).length?`, ${changed(x).length} not told`:''}</small>`,'',`aria-pressed="${x===cur}"`)).join('')}</div>`;
+function review(x){
+ const race=isRace(x),block=g=>{
+  const ok=rank(x,g.qs.filter(q=>q.st==='ok')),wait=rank(x,g.qs.filter(q=>q.st==='wait')),no=rank(x,g.qs.filter(q=>q.st==='no')),left={early:0,late:0,all:Math.max(0,g.cap-ok.length)},key=x.id+'|'+g.l;
+  if(!race){left.early=free(x,'early');left.late=free(x,'late')}
+  let fit=0;for(const r of wait){const k=race?'all':r.q.bus;r.fits=left[k]>0;if(r.fits){left[k]--;fit++}}
+  const li=(r,i,btn)=>`<li><b>${i+1}</b><span>${esc(who(r.q.p).name)}${race?'':drives(x,r.q)?'<span class="tag">Driver</span>':r.q.st!=='ok'?`<span class="tag no">${r.q.bus==='early'?'Early':'Late'}</span>`:carOf(x,r.q)&&carOf(x,r.q).trip!==r.q.bus?`<span class="tag no">Asked for ${r.q.bus}</span>`:''}${r.q.st==='wait'&&!r.fits?`<span class="tag wait">${race?'No spot left':'No seat left'}</span>`:''}${noSeat(x,r.q)?'<span class="tag wait">Needs a seat</span>':''}${news(x,r.q)?'<span class="tag wait">Not told yet</span>':''}<small>${r.pts} pts, ${r.q.added?'added as a driver':'asked '+when(r.q.t)}</small></span><div class="act">${btn(x.id+'|'+r.q.p)}</div></li>`;
+  return`<section class="card"><h2>${g.l}<small>${ok.length} of ${g.cap} ${race?'spots':'seats'} filled</small></h2>
+  ${wait.length?`<ol class="rk"><li class="cut">Waiting for you (${wait.length})</li>${wait.map((r,i)=>li(r,i,k=>B('yes',k,'Approve',r.fits?'go':'')+B('no',k,'Decline'))).join('')}</ol><div class="ask">${fit?B('top',key,race?`Approve top ${fit}`:`Approve the ${fit} who fit`,'go'):''}${B('rest',key,'Decline everyone left')}</div>`:'<p>Nobody is waiting.</p>'}
+  ${ok.length?`<ol class="rk"><li class="cut">Approved (${ok.length})</li>${ok.map((r,i)=>li(r,i,k=>(race?'':ride(x,r.q))+B('back',k,'Undo','q'))).join('')}</ol>`:''}
+  ${no.length?`<ol class="rk"><li class="cut">Declined (${no.length})</li>${no.map((r,i)=>li(r,i,k=>B('back',k,'Undo','q'))).join('')}</ol>`:''}</section>`};
+ const n=ready(x),k=n.filter(q=>q.st==='ok').length,d=n.filter(q=>q.st==='no').length,m=n.length-k-d,un=x.reqs.filter(q=>noSeat(x,q)).length,nd=race?[]:x.cars.filter(c=>!c.driver&&inCar(x,c)).map(c=>c.name),gone=x.drops.filter(d=>who(d.p)&&!x.reqs.some(q=>q.p===d.p));
+ return`${race?'':cars(x)}<section class="card send"><div><b>${n.length?`${n.length} ${n.length===1?'person has':'people have'} news to hear`:'Everyone is up to date'}</b><small>${n.length?[k&&k+' approved',d&&d+' declined',m&&m+' back to waiting'].filter(Boolean).join(', ')+'. Nothing goes out until you press the button.':'New decisions wait here until you send them.'}${un?` ${un} approved ${un===1?'person needs':'people need'} a seat first.`:''}${nd.length?` No driver yet for ${esc(nd.join(', '))}.`:''}</small></div>${B('tell',x.id,race?'Update racers':'Notify all',n.length?'go':'',n.length?'':'disabled')}</section>
+ <div class="bar2"><div><small>Rank people by</small><br>${seg('Rank people by',[['sort','first','First to sign up',S.sort==='first'],['sort','score','Best score',S.sort==='score']])}</div>${B('copy',x.id,race?'Copy approved list':'Copy ride list')}</div>
+ <div class="${race?'two':''}">${groups(x).map(block).join('')}</div>${gone.length?`<section class="card"><h2>Dropped out<small>${gone.length}</small></h2><ol class="rk">${gone.map((d,i)=>`<li><b>${i+1}</b><span>${esc(who(d.p).name)}${d.late?'<span class="tag wait">Less than 24 hours out</span>':''}<small>Dropped ${full(d.t)}${d.late?`, counts like a no-show`:', no points lost'}</small></span></li>`).join('')}</ol></section>`:''}`
+}
+const trips=[['early','Early, 12:45'],['late','Late, 1:30']];
+const ride=(x,q)=>`<select id="ride-${x.id}-${q.p}" data-ride="${x.id}|${q.p}" aria-label="Vehicle for ${esc(who(q.p).name)}">${q.car?'':'<option value="">Pick a vehicle</option>'}${opts(x.cars.filter(c=>c.id===q.car||inCar(x,c)<c.seats).map(c=>[c.id,c.name+', '+T2[c.trip]]),q.car)}</select>`;
+const marks=(n,all,drv)=>`<span class="marks" aria-hidden="true">${Array.from({length:Math.min(60,all)},(_,i)=>`<i class="${i>=n?'':drv&&!i?'drv':'on'}"></i>`).join('')}</span>`;
+const driverPick=(x,c)=>{const near=active().filter(p=>x.reqs.some(q=>q.p===p.id&&q.st==='ok'&&q.car===c.id)),rest=active().filter(p=>!near.includes(p)),o=a=>opts(byName(a).map(p=>[p.id,p.name]),c.driver);
+ return`<label class="f dr">Driver<select id="car-drv-${c.id}" data-drive="${x.id}|${c.id}"><option value="">Pick a driver</option>${near.length?`<optgroup label="Already in this vehicle">${o(near)}</optgroup>`:''}<optgroup label="Everyone else">${o(rest)}</optgroup></select></label>`};
+const cars=x=>`<section class="card"><h2>Vehicles<small>${seats(x,'early')} early seats, ${seats(x,'late')} late seats</small></h2><p class="help">Count every seat, including the driver's. The driver is going to practice too, so they fill one.</p>${x.cars.map(c=>{const k=x.id+'|'+c.id,f=n=>`id="car-${n}-${c.id}" data-car="${k}" data-f="${n}"`;
+ return`<div class="car"><div class="carf"><label class="f">Vehicle<input ${f('name')} value="${esc(c.name)}"></label><label class="f">Leaves<select ${f('trip')}>${opts(trips,c.trip)}</select></label><label class="f">Seats<input ${f('seats')} type="number" min="1" value="${c.seats}"></label>${driverPick(x,c)}${B('delcar',k,'Remove','q')}</div><div class="seats">${marks(inCar(x,c),c.seats,c.driver)}<small>${inCar(x,c)} of ${c.seats} seats taken${c.driver?'':', no driver yet'}</small></div></div>`}).join('')||'<p>No vehicles yet, so nobody can be approved. Add one below.</p>'}
+ <div class="car"><div class="carf"><label class="f">New vehicle<input id="n-car" value="${esc(S.d['n-car']||'')}" placeholder="Van 3"></label><label class="f">Leaves<select id="n-trip">${opts(trips,S.d['n-trip'])}</select></label><label class="f">Seats<input id="n-seats" type="number" min="1" value="${esc(S.d['n-seats']||5)}"></label>${B('addcar',x.id,'Add vehicle','go')}</div></div></section>`;
+const rules=()=>D('rules','How points work',`<p class="help">Coming to practice earns 1 point. Dropping more than 24 hours before your ride leaves costs nothing. Dropping later than that counts like a no-show.</p><div class="row"><label class="f" for="win">Practices that count<select id="win">${opts([['3','Last 3'],['6','Last 6'],['all','Whole season']],S.win)}</select></label><label class="f" for="pen">A no-show or late drop costs<select id="pen">${opts([[0,'Nothing'],[.5,'Half a point'],[1,'1 point']],S.pen)}</select></label><label class="f" for="wait">Asked but didn't get a spot earns<select id="wait">${opts([[0,'Nothing'],[.5,'Half a point'],[1,'1 point']],S.wait)}</select></label></div>`,'panel');
+const num=(k,l,x)=>`<label class="f" for="${k}">${l}<input id="${k}" data-spots="${x.id}" type="number" min="0" value="${x[k]}" style="width:110px"></label>`;
+const INFO=[['year','Class year','text','2028'],['phone','Phone','tel',''],['address','Address','text','Dorm or street address'],['emg','Emergency contact','text','Name and phone number']];
+const face=(p,big)=>/^data:image\//.test(p.photo||'')?`<img class="face ${big?'xl':''}" src="${esc(p.photo)}" alt="Photo of ${esc(p.name)}">`:`<span class="face ${big?'xl':''}" aria-hidden="true">${esc(p.name.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase())}</span>`;
+const mate=(p,d)=>`<li>${face(p)}<span>${esc(p.name)}${p.id===S.me?'<span class="tag">You</span>':''}${p.id===d?'<span class="tag no">Driver</span>':''}<small>${p.year?'Class of '+esc(p.year):p.sq}</small></span></li>`,mates=(a,d)=>`<ul class="mates">${a.sort((x,y)=>(y.id===d)-(x.id===d)||x.name.localeCompare(y.name)).map(p=>mate(p,d)).join('')}</ul>`;
+// skiers only see people who have already been told they're in
+const roster=x=>{const a=x.reqs.filter(q=>saw(q)==='ok'&&who(q.p)),part=(l,f)=>{const m=a.filter(f).map(q=>who(q.p));return m.length?`<h3>${l}</h3>${mates(m)}`:''};
+  const vans=[...new Map(a.filter(q=>q.told.car).map(q=>[q.told.car,q.told])).values()].sort((x,y)=>x.trip.localeCompare(y.trip)||x.name.localeCompare(y.name));
+ return D('ros'+x.id,`See the roster (${a.length})`,isRace(x)?['Women','Men'].map(l=>part(l,q=>who(q.p).sq===l)).join(''):vans.map(v=>{const m=a.filter(q=>q.told.car===v.car),d=m.find(q=>q.told.drv);return`<div class="van"><h3>${esc(v.name)}, ${BUS[v.trip].toLowerCase()}</h3>${marks(m.length,m.length,d)}</div>${mates(m.map(q=>who(q.p)),d?.p)}`}).join(''))};
+const squadPick=()=>`<label class="f" for="me-sq">Your race squad<select id="me-sq" data-me="sq">${opts([['','Choose one'],['Women','Women'],['Men','Men']],who(S.me).sq)}</select></label>`;
+const mineIn=x=>{const q=mine(x);return q&&saw(q)==='ok'?roster(x):''};
+const profile=()=>{const p=who(S.me),t=stats(p.id),f=([k,l,ty,ph])=>`<label class="f" for="me-${k}">${l}<input id="me-${k}" data-me="${k}" type="${ty}" value="${esc(p[k]||'')}" placeholder="${ph}" maxlength="200"></label>`;
+ return`<section class="card who">${face(p,1)}<div><h2 id="pname">${esc(p.name)}</h2><small>${p.sq?p.sq+"'s squad, ":''}${esc(p.email||'')}</small><div class="ask"><input type="file" id="pic" accept="image/*" class="hid"><label class="btn" for="pic">${p.photo?'Change photo':'Add a photo'}</label>${p.photo?B('nopic','','Remove','q'):''}</div></div><div class="pts"><b>${t.pts}</b><span>${t.pts===1?'point':'points'}</span><small>${t.went} of the last ${t.of} practices${t.no?`, ${t.no} no-show${t.no>1?'s':''}`:''}${t.late?`, ${t.late} late drop${t.late>1?'s':''}`:''}</small></div></section>
+ <section class="card"><h2>About you<small id="saved">Saves as you type</small></h2><div class="form">${f(['name','Name','text',''])}${p.sq?'':squadPick()}${INFO.map(f).join('')}<label class="f wide" for="me-bio">Bio<textarea id="me-bio" data-me="bio" rows="4" maxlength="600" placeholder="Where you're from, favorite event, anything the team should know">${esc(p.bio||'')}</textarea></label></div></section>`};
+const person=(p,cells,n)=>{const on=S.pv===p.id,i=[['email','Email'],...INFO,['bio','Bio']].filter(([k])=>p[k]),pick=(f,l,o)=>`<label class="f">${l}<select id="mem-${f}-${p.id}" data-mem="${p.id}|${f}">${opts(o,p[f])}</select></label>`;
+ return`<tr><td><button class="pbtn" id="b-pv-${p.id}" data-a="pv" data-k="${p.id}" aria-expanded="${on}">${face(p)}<span>${esc(p.name)}${p.role==='captain'&&!p.alum?'<span class="tag">Captain</span>':''}<small>${p.alum?(p.year?'Class of '+esc(p.year):'Alumni'):p.sq||'No squad picked yet'}</small></span></button></td>${cells}</tr>${on?`<tr class="info"><td colspan="${n}"><dl>${i.map(([k,l])=>`<div><dt>${l}</dt><dd>${esc(p[k])}</dd></div>`).join('')}</dl><div class="row">${p.alum?B('unalum',p.id,'Bring back to the team')+B('rmp',p.id,'Delete for good','q'):pick('sq','Squad',[['','Not picked'],['Women','Women'],['Men','Men']])+pick('role','Role',[['skier','Skier'],['captain','Captain']])+B('alum',p.id,'Move to alumni')}</div></td></tr>`:''}`};
+const team=()=>{const a=active().map(p=>({p,...stats(p.id)})).sort((x,y)=>y.pts-x.pts||x.p.name.localeCompare(y.p.name));
+ return`<section class="card"><table><thead><tr><th>Skier</th><th class="n">Practices</th><th class="n">Missed</th><th class="n">Points</th></tr></thead><tbody>${a.map(x=>person(x.p,`<td class="n">${x.went} of ${x.of}</td><td class="n">${x.no+x.late}</td><td class="n"><strong>${x.pts}</strong></td>`,4)).join('')}</tbody></table></section>`};
+const alumni=()=>{const a=byName(S.people.filter(p=>p.alum));return D('alumni',`Alumni (${a.length})`,`<p class="help">Alumni keep their profile here, but they can't sign in or ask for spots. Only captains see this list.</p>${a.length?`<table><tbody>${a.map(p=>person(p,'',1)).join('')}</tbody></table>`:'<p>No alumni yet.</p>'}`,'panel')};
+// turns a pasted list into people: spreadsheet rows, "Name <email>" lists, or plain emails
+function readList(text){
+ const EM=/[^\s,;<>()"]+@[^\s,;<>()"]+\.[^\s,;<>()"]+/g,have=new Set(S.people.map(p=>(p.email||'').toLowerCase())),people=[],known=[],bad=[];
+ for(const row of text.split(/[\n;]+/)){const many=(row.match(EM)||[]).length>1;
+  for(const l of many?row.replace(/([^\s,<>]+@[^\s,<>]+>?)[\s,]+/g,'$1\n').split('\n'):[row]){
+   if(!l.trim())continue;const email=l.match(EM)?.[0].toLowerCase();if(!email){bad.push(l.trim());continue}if(have.has(email)){known.push(email);continue}have.add(email);
+   const user=email.split('@')[0];let sq='',year='';const name=[];
+   for(const w of l.replace(EM,' ').split(/[\t,<>()"]+/).map(w=>w.trim()).filter(Boolean)){const y=w.match(/^(?:class of )?(?:'?(\d\d)|(20\d\d))$/i);if(/^(w|f|women|woman|female)$/i.test(w))sq='Women';else if(/^(m|men|man|male)$/i.test(w))sq='Men';else if(y)year=y[2]||'20'+y[1];else name.push(w)}
+   year=year||(user.match(/\.(\d\d)$/)?'20'+user.slice(-2):'');
+   people.push({name:name.join(' ')||user.split(/[._-]/).filter(w=>/^[a-z]{2,}/i.test(w)).map(w=>w[0].toUpperCase()+w.slice(1)).join(' ')||user,email,sq,year})}}
+ return{people,known,bad}
+}
+const listPreview=()=>{const text=S.d['t-paste']||'',r=readList(text),n=r.people.length,al=S.d['t-as']==='alum',say=(a,l)=>a.length?`<p class="help">${l}: ${esc(a.slice(0,5).join(', '))}${a.length>5?` and ${a.length-5} more`:''}</p>`:'';
+ return`${n?`<ul class="found">${r.people.map(p=>`<li>${esc(p.name)}<small>${esc([p.email,p.sq||S.d['t-sq']||(al?'':'picks a squad later'),p.year].filter(Boolean).join(', '))}</small></li>`).join('')}</ul>`:''}${say(r.known,'Already on the list')}${say(r.bad,'Skipped, no email found')}${B('addt','',n?`Add ${n} ${al?'alumni':n===1?'person':'people'}`:'Add people','go',n?'':'disabled')}`};
+const adder=()=>D('ppl','Add people',`<p class="help">Only people on this list will be able to sign in. Paste emails, or copy rows straight from a spreadsheet. Names, class years and W or M are picked up if they're there.</p><div class="form"><label class="f wide">Paste your list<textarea id="t-paste" rows="5" placeholder="Jamie Frost, jamie.frost@example.com, W, 2029">${esc(S.d['t-paste']||'')}</textarea></label><label class="f">Add them to<select id="t-as">${opts([['','The team'],['alum','Alumni']],S.d['t-as']||'')}</select></label><label class="f">If no squad is listed<select id="t-sq">${opts([['','They pick when they sign in'],['Women','Women'],['Men','Men']],S.d['t-sq']||'')}</select></label></div><div id="t-prev" style="margin-top:16px">${listPreview()}</div>`,'panel');
+const V={s:{
+practices:['Practices','Practices','Pick the days you want and which ride. A captain approves each request.',()=>weekBar()+(inWeek(week()).map(x=>{const q=mine(x),left=leaves(x,'late')<Date.now();
+ return`<section class="card"><div class="pr wide2">${dateBox(x)}<div><h2>${esc(x.place)}${stTag(q)}</h2><small>${q?.told.name?`You're ${q.told.drv?'driving':'in'} ${esc(q.told.name)}. `:''}${seats(x,'early')} early seats, ${seats(x,'late')} late seats, ${asked(x).length} ${asked(x).length===1?'request':'requests'} so far</small></div></div>
+ ${q&&saw(q)==='no'?`<div class="ask"><small>A captain said no to this one. ${S.wait?'Asking still counts toward your points.':''}</small></div>`:left?'<div class="ask"><small>The rides for this one have left.</small></div>':`<div class="ask">${seg('Ride for '+day(x.date),['early','late'].map(b=>['ask',x.id+'|'+b,BUS[b],shown(q)===b]))}${q?B('drop',x.id,saw(q)==='ok'?'Give up my spot':'Cancel request','q')+dropNote(x,q):''}</div>`}${mineIn(x)}</section>`}).join('')||'<p>No practices posted for this week.</p>')],
+races:['Races','Races','Say which weekends you want to race. Captains pick the roster from there.',()=>!who(S.me).sq?`<section class="card"><p class="help">Races have separate women's and men's spots. Pick your squad to ask for a race.</p>${squadPick()}</section>`:next(S.races).map(x=>{const q=mine(x),sp=x[who(S.me).sq.toLowerCase()];
+ return`<section class="card"><div class="pr">${dateBox(x)}<div><h2>${esc(x.name)}${stTag(q)}</h2><small>${sp} ${who(S.me).sq.toLowerCase()}'s spots, ${x.reqs.filter(a=>who(a.p)?.sq===who(S.me).sq).length} asked so far</small></div>${q?(saw(q)==='no'?'':B('drop',x.id,saw(q)==='ok'?'Give up my spot':'Cancel request')):B('ask',x.id+'|','Ask to race','go')}</div>${mineIn(x)}</section>`}).join('')||'<p>No races posted yet.</p>'],
+team:['Team','Team','Everyone on Club Ski this season.',()=>`<section class="card">${mates(active())}</section>`],
+updates:['Updates','Updates','Every yes or no from the captains shows up here.',()=>{const a=S.notes.filter(n=>n.p===S.me),h=a.map(n=>`<section class="card note"><b>${esc(n.text)}${n.read?'':'<span class="tag">New</span>'}</b><span>${esc(n.sub)}</span><small>${when(n.t)}</small></section>`).join('');a.forEach(n=>n.read=true);save();return h||'<p>Nothing yet. You will hear back once a captain looks at your requests.</p>'}],
+profile:['Profile','Your profile','Teammates can see your name, class year and photo. Only you and the captains can see the rest.',profile]
+},c:{
+practices:['Practices','Practice requests','Set the vehicles, approve who goes, then notify everyone at once.',()=>{const a=inWeek(week()),x=a.find(y=>y.id===S.cp)||a[0];
+ return weekBar()+(x?chips(a,x,'cp')+review(x)+D('sp','Edit this practice',`<div class="row">${B('del',x.id,'Delete this practice','q')}</div>`,'panel'):'<p>No practices posted for this week.</p>')+rules()+D('addp','Add a practice',`<div class="row">${field('n-date','Date','date','')}${field('n-place','Place','text','Dartmouth Skiway')}${B('addp','','Add practice','go')}</div><p style="margin-top:10px"><small>It starts with the same vehicles as your last practice.</small></p>`,'panel')}],
+races:['Races','Race requests','Approve who races, then update everyone at once.',()=>{const a=next(S.races),x=a.find(y=>y.id===S.cr)||a[0];
+ return(x?chips(a,x,'cr')+review(x)+D('sr','Edit this race',`<div class="row">${num('women',"Women's spots",x)}${num('men',"Men's spots",x)}${B('del',x.id,'Delete this race','q')}</div>`,'panel'):'<p>No races posted yet.</p>')+rules()+D('addr','Add a race',`<div class="row">${field('r-name','Name','text','')}${field('r-date','Date','date','')}${B('addr','','Add race','go')}</div>`,'panel')}],
+attendance:['Attendance','Attendance','Check off who came, then mark it done so it counts toward points.',()=>{
+ const past=byDate(S.practices).filter(x=>x.date<=today()).reverse(),x=past.find(y=>y.id===S.att)||past.find(y=>!y.taken)||past[0];if(!x)return'<p>No practice has happened yet.</p>';
+ const ok=x.reqs.filter(q=>q.st==='ok').map(q=>q.p),rows=[...ok,...x.present.filter(p=>!ok.includes(p))].filter(who);
+ return`<div class="row"><label class="f" for="att">Practice<select id="att">${opts(past.map(y=>[y.id,day(y.date)+(y.taken?'':' (not done)')]),x.id)}</select></label><label class="f" for="walk">Came without a spot<select id="walk" data-pr="${x.id}">${opts([['','Add someone'],...byName(active()).filter(p=>!rows.includes(p.id)).map(p=>[p.id,p.name])],'')}</select></label></div>
+ <section class="card att">${rows.map(p=>{const q=x.reqs.find(q=>q.p===p&&q.st==='ok');return`<label for="c-${p}"><input type="checkbox" id="c-${p}" data-pr="${x.id}" data-p="${p}" ${x.present.includes(p)?'checked':''}><span>${esc(who(p).name)}<span class="tag no">${q?esc(carOf(x,q)?.name||'No vehicle')+(drives(x,q)?', driver':''):'Walk-on'}</span></span></label>`}).join('')}
+ <div class="ask" style="justify-content:space-between"><small>${x.present.length} here. ${x.taken?'Counted toward points.':'Not counted yet.'}</small>${B('done',x.id,x.taken?'Reopen':'Mark done',x.taken?'':'go')}</div></section>`}],
+team:['Team','Team','Only captains can see points for the whole team. Tap a name to see their profile.',()=>adder()+team()+alumni()+rules()]
+}};
+function draw(){
+ const f=document.activeElement?.id,T=V[S.side];if(!T[S.tab])S.tab='practices';
+ for(const k of['s','c'])$('side-'+k).setAttribute('aria-pressed',S.side===k);
+ $('me').innerHTML=opts(byName(active()).map(p=>[p.id,p.name]),S.me);$('mel').hidden=S.side==='c';
+ $('h').textContent=T[S.tab][1];$('sub').textContent=T[S.tab][2];const sc=document.querySelector('.chips')?.scrollLeft||0;$('main').innerHTML=T[S.tab][3]();const c=document.querySelector('.chips');if(c)c.scrollLeft=sc;
+ const n={updates:S.notes.filter(n=>n.p===S.me&&!n.read).length};
+ $('nav').innerHTML=Object.entries(T).map(([k,t])=>`<button id="tab-${k}" data-tab="${k}" ${k===S.tab?'aria-current="page"':''}>${t[0]}${n[k]?`<i>${n[k]}</i>`:''}</button>`).join('');
+ if(f)$(f)?.focus({preventScroll:true})
+}
+const val=i=>$(i).value.trim(),clear=(...a)=>a.forEach(i=>delete S.d[i]),split=k=>{const[a,b]=k.split('|'),x=item(a);return[x,x.reqs.find(q=>q.p===b),b]};
+const go=(k,v)=>{S[k]=v;save();draw()};
+const A={
+ pv:k=>go('pv',S.pv===k?null:k),nopic:()=>act('Photo removed',()=>{delete who(S.me).photo}),
+ wk:k=>go('wk',Math.max(0,week()+ +k)),sort:k=>go('sort',k),cp:k=>go('cp',k),cr:k=>go('cr',k),
+ ask(k){const[x,,bus]=split(k),r=x.reqs.find(q=>q.p===S.me),q=mine(x);if(q&&(isRace(x)||shown(q)===bus))return;
+  act(q?(saw(q)==='ok'?'Ride changed. A captain needs to approve it again':'Ride changed'):'Request sent',()=>{
+   if(q){if(saw(q)==='ok')q.had=q.told.trip;release(x,q.p);q.bus=bus;q.st='wait';q.told={st:'wait'};q.car=null}
+   else if(r){r.bus=bus;r.t=Date.now();r.told={st:'wait'};delete r.added}
+   else x.reqs.push({p:S.me,t:Date.now(),st:'wait',told:{st:'wait'},...(bus?{bus}:{})})})},
+ drop(k){const x=item(k),q=mine(x),late=isLate(x,q),had=saw(q)==='ok'||q.had;act(late&&S.pen?`Spot given up. It costs ${points(S.pen)} once the practice is done`:had?'Spot given up, no points lost':'Request cancelled',()=>{
+  if(had){const old=x.drops.find(d=>d.p===S.me);x.drops=[...x.drops.filter(d=>d!==old),{p:S.me,t:Date.now(),late:late||!!old?.late}]}release(x,S.me);x.reqs=x.reqs.filter(a=>a!==q)})},
+ yes(k){const[x,q]=split(k);if(isRace(x)){const g=groups(x).find(g=>g.qs.includes(q));if(g.qs.filter(a=>a.st==='ok').length>=g.cap)return say('No spots left. Add spots or undo someone first')}else if(!freeCar(x,q.bus))return say(`No ${q.bus} seats left. Add a vehicle or undo someone first`);act(who(q.p).name+' approved, not told yet',()=>decide(x,q,'ok'))},
+ no(k){const[x,q]=split(k);act(who(q.p).name+' declined, not told yet',()=>decide(x,q,'no'))},
+ back(k){const[x,q]=split(k);act(q.told.st==='new'?'Removed':'Back to waiting',()=>{decide(x,q,'wait');if(q.told.st==='new')x.reqs=x.reqs.filter(a=>a!==q)})},
+ top(k){const[x,,l]=split(k),g=groups(x).find(g=>g.l===l);let n=g.cap-g.qs.filter(q=>q.st==='ok').length,c=0;const a=rank(x,g.qs.filter(q=>q.st==='wait'));act('Approved, not told yet',()=>{for(const r of a)if(isRace(x)?c<n:freeCar(x,r.q.bus)){decide(x,r.q,'ok');c++}})},
+ rest(k){const[x,,l]=split(k),a=groups(x).find(g=>g.l===l).qs.filter(q=>q.st==='wait');act(a.length+' declined, not told yet',()=>a.forEach(q=>decide(x,q,'no')))},
+ tell(k){const x=item(k),a=ready(x);act('',()=>a.forEach(q=>tell(x,q)));prev=null;say(a.length+(a.length===1?' person':' people')+' notified')},
+ addcar(k){const x=item(k),name=val('n-car'),n=Math.floor(+val('n-seats')),trip=$('n-trip').value;if(!name)return say('Give the vehicle a name');if(!(n>0))return say('It needs at least 1 seat');act(name+' added',()=>{x.cars.push({id:id(),name,trip,seats:n,driver:null});reseat(x);clear('n-car','n-seats')})},
+ delcar(k){const[a,c]=k.split('|'),x=item(a);let n=0;act('',()=>{x.cars=x.cars.filter(v=>v.id!==c);n=reseat(x)});say('Vehicle removed'+(n?`. ${n} approved ${n===1?'person needs':'people need'} a seat`:''),true)},
+ del:k=>act('Deleted',()=>{S.practices=S.practices.filter(x=>x.id!==k);S.races=S.races.filter(x=>x.id!==k)}),
+ addp(){const date=val('n-date'),last=byDate(S.practices).pop();if(!date)return say('Pick a date');if(date<today())return say('That date has already passed');const place=val('n-place')||'TBD';act('Practice added',()=>{const x={id:id(),date,place,cars:(last?.cars||[]).map(c=>({...c,id:id(),driver:null})),reqs:[],drops:[],present:[],taken:false};S.practices.push(x);S.cp=x.id;S.wk=Math.max(0,Math.round((at(date)-monday(0))/6048e5-.45));clear('n-date')})},
+ addr(){const name=val('r-name'),date=val('r-date');if(!name||!date)return say('Give the race a name and date');if(date<today())return say('That date has already passed');act('Race added',()=>{const x={id:id(),name,date,men:20,women:20,reqs:[],drops:[]};S.races.push(x);S.cr=x.id;clear('r-name','r-date')})},
+ addt(){const r=readList(S.d['t-paste']||'').people,al=S.d['t-as']==='alum';if(!r.length)return;act(`${r.length} ${al?'alumni':r.length===1?'person':'people'} added`,()=>{for(const p of r)S.people.push({id:id(),...p,sq:p.sq||S.d['t-sq']||'',role:'skier',...(al?{alum:true}:{})});clear('t-paste')})},
+ alum(k){if(active().length<2)return;act(who(k).name+' moved to alumni',()=>{const p=who(k);p.alum=true;p.role='skier';for(const x of[...S.practices,...S.races])if(x.date>=today()&&!x.taken){release(x,k);x.reqs=x.reqs.filter(q=>q.p!==k)}if(S.me===k)S.me=active()[0].id})},
+ unalum:k=>act(who(k).name+' is back on the team',()=>{delete who(k).alum}),
+ rmp:k=>act(who(k).name+' deleted',()=>{S.people=S.people.filter(p=>p.id!==k);for(const x of[...S.practices,...S.races]){x.reqs=x.reqs.filter(q=>q.p!==k);x.drops=x.drops.filter(d=>d.p!==k);if(x.present)x.present=x.present.filter(p=>p!==k)}}),
+ done:k=>act(item(k).taken?'Reopened, no longer counted':'Counted toward points',()=>{item(k).taken=!item(k).taken;S.att=k}),
+ copy(k){const x=item(k),part=(l,f)=>l+'\n'+(x.reqs.filter(q=>q.st==='ok'&&f(q)&&who(q.p)).map(q=>'- '+who(q.p).name).join('\n')||'- nobody yet'),t=title(x)+', '+day(x.date)+'\n\n'+(isRace(x)?['Women','Men'].map(s=>part(s,q=>who(q.p)?.sq===s)):x.cars.map(c=>`${c.name} (${BUS[c.trip]})\nDriver: ${who(c.driver)?.name||'nobody yet'}\n`+(x.reqs.filter(q=>q.st==='ok'&&q.car===c.id&&q.p!==c.driver&&who(q.p)).map(q=>'- '+who(q.p).name).join('\n')||'- no riders yet'))).join('\n\n');navigator.clipboard.writeText(t).then(()=>say('List copied'),()=>say('Copy was blocked by the browser'))}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.side)go('side',d.side);else if(d.tab)go('tab',d.tab);else if(d.a)A[d.a](d.k);
+ else if(b.id==='undo'&&prev){S=JSON.parse(prev);prev=null;save();draw();$('toast').hidden=true}
+ else if(b.id==='reset')act('Sample data reset',()=>S=seed())});
+document.addEventListener('toggle',e=>{const k=e.target.dataset?.o;if(k&&e.target.isConnected){S.o[k]=e.target.open;save()}},true);
+document.addEventListener('input',e=>{const k=e.target.dataset?.me;if(k){const v=e.target.value,p=who(S.me);if(k!=='name'||v.trim())p[k]=v;if($('saved'))$('saved').textContent='Saved';if(k==='name')$('pname').textContent=p.name;save();return}
+ if(/^[nrt]-/.test(e.target.id)){S.d[e.target.id]=e.target.value;save();if(/^t-/.test(e.target.id))$('t-prev').innerHTML=listPreview()}});
+function photo(file){
+ if(!file)return;const u=URL.createObjectURL(file),im=new Image();
+ im.onerror=()=>{URL.revokeObjectURL(u);say("Couldn't open that photo. Try a JPG or PNG")};
+ im.onload=()=>{const c=document.createElement('canvas'),n=c.width=c.height=240,k=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-k)/2,(im.height-k)/2,k,k,0,0,n,n);URL.revokeObjectURL(u);act('Photo added',()=>{who(S.me).photo=c.toDataURL('image/jpeg',.82)})};im.src=u
+}
+document.addEventListener('change',e=>{const t=e.target,v=t.value;
+ if(t.id==='pic')return photo(t.files[0]);if(t.dataset.me){if(t.dataset.me==='name'){const p=who(S.me);p.name=t.value=p.name.trim();$('me').selectedOptions[0].textContent=p.name;save()}else if(t.dataset.me==='sq')draw();return}
+ if(['me','att','win'].includes(t.id))go(t.id,v);else if(t.id==='pen'||t.id==='wait')go(t.id,+v);
+ else if(t.dataset.car){const[a,c]=t.dataset.car.split('|'),x=item(a),car=x.cars.find(y=>y.id===c),f=t.dataset.f;let n=0;if(f==='name'&&!v.trim())return draw();act('',()=>{car[f]=f==='seats'?Math.max(1,Math.floor(+v)||1):v.trim();n=reseat(x)});if(n)say(`${n} approved ${n===1?'person needs':'people need'} a seat`,true)}
+ else if(t.dataset.ride&&v){const[x,q]=split(t.dataset.ride);act('Moved',()=>{release(x,q.p);q.car=v})}
+ else if(t.dataset.drive){const[a,c]=t.dataset.drive.split('|'),x=item(a),car=x.cars.find(y=>y.id===c),stay=x.reqs.filter(q=>q.st==='ok'&&q.car===c&&q.p!==v&&!(q.p===car.driver&&q.told.st==='new')).length;
+  if(v&&stay>=car.seats){draw();return say(`${car.name} is full. Pick someone already in it, or move a rider first`)}act(v?`${who(v).name} is driving ${car.name}`:'Driver removed',()=>drive(x,car,v))}
+ else if(t.dataset.mem){const[p,f]=t.dataset.mem.split('|');if(f==='role'&&v!=='captain'&&active().filter(a=>a.role==='captain').length<2){draw();return say('The team needs at least one captain')}act('Saved',()=>{who(p)[f]=v})}
+ else if(t.dataset.spots)act('Spots updated',()=>item(t.dataset.spots)[t.id]=Math.max(0,Math.floor(+v)||0));
+ else if(t.dataset.p)act('',()=>{const x=item(t.dataset.pr);S.att=x.id;x.present=t.checked?[...x.present,t.dataset.p]:x.present.filter(p=>p!==t.dataset.p)});
+ else if(t.id==='walk'&&v)act('Added',()=>{const x=item(t.dataset.pr);S.att=x.id;x.present.push(v)});
+});
+draw();
+}
+</script>
+</body></html>
